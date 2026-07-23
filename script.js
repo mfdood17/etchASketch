@@ -1,5 +1,8 @@
 let grid = document.querySelector("#grid")
 function gridSquareMaker(number) {
+    while(grid.firstChild){
+        grid.removeChild(grid.lastChild)
+    }
     for (i = 1; i <= number; i++) {
         let column = document.createElement("div")
         column.style.display = "flex";
@@ -27,8 +30,13 @@ function gridSquareMaker(number) {
 
     };
 }
-
 gridSquareMaker(8)
 function rgbRandom() {
     return Math.floor(Math.random() * 256)
+}
+let button = document.querySelector("button")
+button.addEventListener("click", userQuery)
+function userQuery(){
+    let userValue= prompt("Select grid size!", 8)
+    gridSquareMaker(userValue)
 }
