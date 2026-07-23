@@ -7,13 +7,28 @@ function gridSquareMaker(number) {
         grid.appendChild(column);
         for (j = 1; j <= number; j++) {
             let square = document.createElement("div")
-            square.style.flex="1"
-            square.style.borderStyle="solid"
+            square.style.flex = "1";
+            square.style.borderStyle = "solid";
+            square.style.display = "flex";
             column.appendChild(square)
-            square.addEventListener("mouseover", )
+            let squareCore = document.createElement("div")
+            squareCore.style.flex = "1"
+            let squareCoreOpacity = 0;
+            square.appendChild(squareCore)
+            squareCore.addEventListener("mouseover", function () {
+                this.style.backgroundColor = `rgb(${rgbRandom()}, ${rgbRandom()}, ${rgbRandom()})`;
+                if (squareCoreOpacity <= 1) {
+                    this.style.opacity = squareCoreOpacity;
+                    squareCoreOpacity = squareCoreOpacity + 0.1;
+                    console.log(this.style.opacity)
+                }
+            })
         }
 
     };
 }
 
 gridSquareMaker(8)
+function rgbRandom() {
+    return Math.floor(Math.random() * 256)
+}
